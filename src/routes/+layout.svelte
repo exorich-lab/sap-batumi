@@ -1,6 +1,5 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import { brand } from '$lib/data';
@@ -33,8 +32,13 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
-	<meta name="theme-color" content="#020617" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+	<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+	<link rel="manifest" href="/site.webmanifest" />
+	<meta name="theme-color" content="#083344" />
+	<meta name="apple-mobile-web-app-title" content={brand.name} />
+	<meta name="application-name" content={brand.name} />
 	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
 </svelte:head>
 
